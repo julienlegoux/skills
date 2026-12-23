@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="t">
+<title id="t">Your need goes through plan, with you. After your go, build and review loop without you until the product is finished.</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6e7681" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1200" height="430" rx="16" fill="#0d1117"/>
+<rect x="24" y="24" width="440" height="382" rx="18" fill="#13171f" stroke="#30363d"/>
+<rect x="536" y="24" width="640" height="382" rx="18" fill="#101a17" stroke="#29503f"/>
+<text x="52" y="66" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#8ab4ff" font-weight="700" letter-spacing="3">WITH YOU</text>
+<text x="52" y="92" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#8b949e" >one conversation</text>
+<text x="564" y="66" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#7ee2a8" font-weight="700" letter-spacing="3">WITHOUT YOU</text>
+<text x="564" y="92" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#8b949e" >it decides, writes down why, and carries on</text>
+<rect x="52" y="167" width="136" height="50" rx="25" fill="none" stroke="#e6edf3" stroke-width="1.5"/>
+<text x="120" y="198" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#e6edf3">your need</text>
+<path d="M188 192H232" fill="none" stroke="#6e7681" stroke-width="2" marker-end="url(#a)"/>
+<rect x="236" y="150" width="200" height="84" rx="12" fill="#1b212b" stroke="#8ab4ff" stroke-width="1.5"/>
+<text x="336" y="190" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="25" font-weight="600" fill="#8ab4ff">plan</text>
+<text x="336" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#8b949e">docs/PLAN.md</text>
+<path d="M436 192H464" fill="none" stroke="#6e7681" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="500" cy="192" r="34" fill="#7ee2a8"/>
+<text x="500" y="200" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="23" fill="#0d1117" font-weight="700">go</text>
+<path d="M536 192H596" fill="none" stroke="#6e7681" stroke-width="2" marker-end="url(#a)"/>
+<rect x="600" y="150" width="230" height="84" rx="12" fill="#1b212b" stroke="#7ee2a8" stroke-width="1.5"/>
+<text x="715" y="190" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="25" font-weight="600" fill="#7ee2a8">build</text>
+<text x="715" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#8b949e">docs/PROGRESS.md</text>
+<path d="M830 192H934" fill="none" stroke="#6e7681" stroke-width="2" marker-end="url(#a)"/>
+<rect x="938" y="167" width="210" height="50" rx="25" fill="none" stroke="#e6edf3" stroke-width="1.5"/>
+<text x="1043" y="198" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#e6edf3">finished product</text>
+<rect x="600" y="304" width="230" height="66" rx="12" fill="#1b212b" stroke="#c4a7ff" stroke-width="1.5"/>
+<text x="715" y="345" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="25" font-weight="600" fill="#c4a7ff">review</text>
+<path d="M668 234V300" fill="none" stroke="#6e7681" stroke-width="2" marker-end="url(#a)"/>
+<path d="M762 304V238" fill="none" stroke="#6e7681" stroke-width="2" marker-end="url(#a)"/>
+<text x="656" y="275" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#8b949e" >each milestone</text>
+<text x="774" y="275" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#8b949e" >fixes</text>
+<text x="336" y="275" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#8b949e" >about your problem,</text>
+<text x="336" y="296" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#8b949e" >never about technology</text>
+<text x="1043" y="254" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#8b949e" >every outcome checked</text>
+<text x="1043" y="275" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#8b949e" >by using the product</text>
+</svg>
