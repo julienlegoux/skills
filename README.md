@@ -1,7 +1,7 @@
 <h1 align="center">lx</h1>
 
 <p align="center">
-  <strong>Say what you need. Answer a few questions. Say go.<br>Come back to something that works, and that you can build on.</strong>
+  <strong>Say what you need. Answer a few questions. Say go.<br>Come back to something that works, built with production in mind.</strong>
 </p>
 
 <p align="center">
@@ -54,18 +54,18 @@ Only for two things, after finishing everything that does not depend on them:
 - something only a person can supply, such as an account, a key or a payment;
 - something irreversible or public that the plan did not authorise, such as deploying to production or spending money.
 
-## Built for the second version
+## Production in mind, from the first version
 
-A first version is easy to get these days. The second one shows how the first was made.
+The first version is the real one, with no prototype to throw away and redo properly later. Going live stays your call; the code is written as if you will.
 
-So `build` and `review` hold every project to the same bar, whatever its size:
+Every project is held to the same bar, whatever its size:
 
 - **The structure comes first.** Architecture and data are decided in the plan, each with its reason, before any code exists.
 - **One idea lives in one place.** Once the parts are together, a reviewer reads across all of them for logic written twice, two ways of doing the same thing, and code nothing uses any more.
 - **Tests can fail.** They are written before the code wherever a result can be checked, and the review asks whether each would go red if the code broke.
 - **Errors say what was being attempted.** None is silently swallowed.
-- **Every dependency has a reason**, written where it is added.
-- **The history reads.** One coherent change at a time, so you can see how it was built and why.
+- **Security is part of the review.** Unsafe input, missing access checks, secrets left in the code.
+- **Every dependency has a reason**, written where it is added, and a locked version.
 
 The coding rules are in [`standards.md`](skills/build/references/standards.md), with [`rust.md`](skills/build/references/rust.md) on top for Rust projects. A project's own documented conventions win over both. Edit those files to change how everything gets built.
 
