@@ -1,79 +1,133 @@
-**Claude Code skills that take a need to a finished product** — the user says what they want, answers a few questions, says go, and comes back to something that works.
+<h1 align="center">lx</h1>
 
-This repo is a [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces):
+<p align="center">
+  <strong>Say what you need. Answer a few questions. Say go.<br>Come back to something that works.</strong>
+</p>
+
+<p align="center">
+  Claude Code skills that take a need to a finished product, and need you once: at the start.
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/pipeline-light.svg">
+  <img alt="Your need goes through plan, with you. After your go, build and review loop without you until the product is finished." src="assets/pipeline-light.svg">
+</picture>
+
+## Start
 
 ```
 /plugin marketplace add julienlegoux/skills
 /plugin install lx@lx-engine
 ```
 
-Skills are then namespaced: `/lx:plan`, `/lx:build`.
-
-## The pipeline
+Then say what you want, in your own language. One line is enough, and a full brief works too:
 
 ```
-need ──▶ plan ──"go"──▶ build ──▶ finished product
-          │               ▲ │
-     the only stage       │ └─▶ review ─┐
-     that asks the user   └── fixes ◀───┘
+/lx:plan an app to manage my bakery's orders
 ```
 
-| Skill | What it does |
+## You, once
+
+### [`plan`](skills/plan/SKILL.md) is the conversation
+
+It asks about your problem, never about technology. To the baker above, it opens like this (from a test run, translated):
+
+> **How does it work today?** Where do orders come in (at the counter, by phone, by message) and where do you write them down? What goes wrong most: forgotten orders, mistakes, the time spent recounting everything to know what to bake?
+
+What it can find out alone, it does not ask. What you name is in the first version, unless you agree to leave it out. You get the plan read back in plain words, with what it needs from you: accounts, keys, content. You say go, once.
+
+## Then without you
+
+### [`build`](skills/build/SKILL.md) does the work
+
+It starts as soon as you say go: it slices the plan, writes the code, integrates it, has it reviewed and fixes what comes back. When something was left open, it decides and writes down why. Passing tests are not the finish line: it runs the product and checks every outcome you approved. If a session is cut short, `/lx:build` picks up where it stopped.
+
+### [`review`](skills/review/SKILL.md) is the second pair of eyes
+
+The session that wrote the code already believes it is right, so the reviewers are fresh ones that did not write it. They check four things: does it do what the plan says, is it correct and safe, does it hold together, and would the tests fail if the code broke. Every finding is verified before it counts, then `build` fixes it. You can also run `/lx:review` on any work you want checked.
+
+### When it does come back to you
+
+Only for two things, after finishing everything that does not depend on them:
+
+- something only a person can supply, such as an account, a key or a payment;
+- something irreversible or public that the plan did not authorise, such as deploying to production or spending money.
+
+## Fewer instructions, on purpose
+
+Until 0.8, this was a chain of skills written for models that needed their hand held. You started each step, settled its list of decisions, and carried the result to the next one. Models outgrew that: the procedure slowed them down, narrowed what they did, and kept stopping them to ask you.
+
+Version 1.0 started over from what a capable model cannot guess.
+
+| | 0.8 | Now |
+|---|---|---|
+| **You step in** | at every stage | for the plan |
+| **Technical decisions** | listed for you to settle | made, and written down with the reason |
+| **Reviews** | reports to sort into the next round of work | fixes, in the same run |
+| **Skills in the pipeline** | 18 | 4 |
+| **Instructions** | about 46,000 words | under 4,000 |
+
+What is left is what you want, what "done" means, and where the limits are. How to get there is the model's job. The rule for every line since: it stays only if a capable model would get it wrong without it.
+
+<details>
+<summary>Coming from 0.x: where each skill went</summary>
+
+| Before | Now |
 |---|---|
-| [`plan`](skills/plan/SKILL.md) | Interviews the user about the need — never about technology — and writes `docs/PLAN.md`: outcomes, technical decisions, milestones, and what only the user can supply. Ends on a single go. |
-| [`build`](skills/build/SKILL.md) | Carries the approved plan to the product: slices the work, implements, integrates, reviews, fixes, and verifies by using the result. Makes and records its own decisions in `docs/PROGRESS.md`; stops only for what a human alone can supply. |
-| [`review`](skills/review/SKILL.md) | Reviews a body of changes with fresh-context reviewers that did not write the code, verifies what they report, and returns ranked findings. `build` runs it at every milestone; it also runs on request. |
+| `define-concept`, `define-scope`, `define-specs`, `check-prerequisites`, `map-codebase`, `define-change` | `plan` |
+| `define-conventions` | [`standards.md`](skills/build/references/standards.md), the same for every project |
+| `split-epics`, `create-issues`, `implement-epic`, `implement-issue`, `close-epic` | `build` |
+| `review-epics`, `review-issues`, `review-implementation`, `triage-reports` | `review` |
+| `send-feedback` | [an issue](https://github.com/julienlegoux/skills/issues) on this repo; `feedback` serves the maintainer's own sessions |
+| `setup` | gone, there is nothing left to set up |
 
-`plan` hands off to `build` on its own. `/lx:build` resumes a build that was interrupted.
+</details>
 
-Quality rules are not negotiated per project: they are fixed in [`standards.md`](skills/build/references/standards.md), with [`rust.md`](skills/build/references/rust.md) on top for Rust projects, and a project's own documented conventions override them. Edit those files to change how everything gets built.
+## The quality bar
 
-## The skills improve themselves
+Fewer instructions does not mean lower standards. They are set here once, so no project has to negotiate them:
 
-Everyone can use the skills; only their maintainer's sessions feed them. That keeps the loop a question of quality, not of trust: every report comes from a session the maintainer ran.
+- [`standards.md`](skills/build/references/standards.md) covers code, tests, dependencies and git.
+- [`rust.md`](skills/build/references/rust.md) adds what Rust needs, and is read only for Rust projects.
 
-| Piece | What it does |
-|---|---|
-| [`feedback`](skills/feedback/SKILL.md) | When a skill's own instructions cause a problem — a wrong instruction, a gap the user had to fill, a required step that was dead weight — the running session records one occurrence, without asking anyone. It quotes the sentence of the skill at fault; that sentence is the address, so every session that trips on it lands on the same issue and the number of occurrences is the recurrence. It posts only when `gh` is signed in as someone who can push to this repo, and does nothing anywhere else. |
-| [`improve-skills`](.claude/skills/improve-skills/SKILL.md) | In a clone of this repo: takes the most reported sentences, reproduces each failure as an eval case, fixes what the eval proves, checks that no other case in [`evals/`](evals) got worse, and proposes one pull request with the scores before and after. It never merges its own work. |
+A project's own documented conventions win over both. To change how everything gets built, edit those files.
 
-To close the loop, schedule a session on this repo with the prompt `Run the improve-skills skill`, and review the pull requests it opens.
+## It learns from its own friction
 
-To feed it on purpose, [`exercise-loop.md`](.claude/exercise-loop.md) is a prompt to paste after `/loop` in an empty folder: the session invents small projects, runs each through the pipeline on a subagent while playing the user who asked for it, then takes a second look at each run and reports the friction the run did not report itself.
+When a skill's own instructions get in the way during one of the maintainer's sessions, that session reports the exact sentence at fault, without interrupting anyone. The most reported sentences are looked at first, and changed when a test proves the problem.
 
-Issues other people file are for a person to read: the loop counts only what maintainers posted. Reports say nothing of the project they came from — no names, paths or code — because the tracker is public. `LX_FEEDBACK=off` disables reporting on a machine.
+- [`feedback`](skills/feedback/SKILL.md) files the report. It posts only from sessions signed in as someone who can push to this repo, and does nothing anywhere else. The tracker is public, so a report describes the skill and nothing of the project. `LX_FEEDBACK=off` turns it off on a machine.
+- [`improve-skills`](.claude/skills/improve-skills/SKILL.md) works in a clone of this repo. It reproduces each problem as a test in [`evals/`](evals), fixes it, checks that nothing else got worse, and opens a pull request. It never merges its own work.
+- [`exercise-loop.md`](.claude/exercise-loop.md) feeds it on purpose: paste it after `/loop` in an empty folder, and a session invents projects, runs them through the pipeline and reports where it stumbled.
 
-## Documentation tooling (OKF)
+To close the loop, schedule a session on this repo with `Run the improve-skills skill`, and review the pull requests it opens.
 
-Independent of the pipeline.
+## Also in the box: documentation tooling
 
-| Skill | What it does |
-|---|---|
-| [`okf-docs`](skills/okf-docs/SKILL.md) | Write and structurally validate docs in Google's **Open Knowledge Format** — markdown + YAML frontmatter bundles readable by humans and agents alike |
-| [`okf-lint`](skills/okf-lint/SKILL.md) | Semantic linter for OKF bundles: contradictions, index drift, duplicate concepts, stale timestamps |
+Independent of the pipeline, for docs in Google's Open Knowledge Format (markdown with YAML frontmatter, readable by people and agents).
 
-## Repo layout
+- [`okf-docs`](skills/okf-docs/SKILL.md) writes and validates them.
+- [`okf-lint`](skills/okf-lint/SKILL.md) reads them critically: contradictions, outdated indexes, duplicates, stale content. It reports and changes nothing.
+
+## Working on the skills
 
 ```
-├── .claude-plugin/          ← marketplace "lx-engine", plugin "lx"
-├── skills/                  ← the plugin: one folder per skill, auto-discovered
-├── .claude/skills/          ← improve-skills: loads only in a clone of this repo
-├── .claude/exercise-loop.md ← prompt for a loop that exercises the pipeline
-├── evals/                   ← behaviour the skills must keep (`claude plugin eval .`)
-├── CLAUDE.md                ← how a skill here is written
-└── README.md
+skills/             the plugin, one folder per skill
+.claude-plugin/     plugin "lx", marketplace "lx-engine"
+.claude/            improve-skills and the exercise loop, for a clone of this repo
+evals/              behaviour the skills must keep
+CLAUDE.md           how a skill here is written
 ```
 
-## Developing
-
-Point your skills directory at the clone and the file you edit is the file Claude Code runs:
+Point your skills directory at the clone, and the file you edit is the file Claude Code runs:
 
 ```powershell
 New-Item -ItemType Junction -Path "$HOME\.claude\skills\lx-engine" -Target "<repo>"
 ```
 
-After editing, `/reload-plugins` in the session, then `claude plugin validate .`. The authoring rules are in [`CLAUDE.md`](CLAUDE.md) — the short version: a line stays only if a capable model would get it wrong without it.
+After an edit, run `/reload-plugins` in the session, then `claude plugin validate .` and `claude plugin eval . --ablation none`. Read [`CLAUDE.md`](CLAUDE.md) before changing a skill.
 
 ## License
 
-Personal toolkit — use freely, adapt liberally.
+Personal toolkit: use freely, adapt liberally.
