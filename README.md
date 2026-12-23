@@ -26,7 +26,7 @@ need ──▶ plan ──"go"──▶ build ──▶ finished product
 
 `plan` hands off to `build` on its own. `/lx:build` resumes a build that was interrupted.
 
-Quality rules are not negotiated per project: they are fixed in [`standards.md`](skills/build/references/standards.md), and a project's own documented conventions override them. Edit that file to change how everything gets built.
+Quality rules are not negotiated per project: they are fixed in [`standards.md`](skills/build/references/standards.md), with [`rust.md`](skills/build/references/rust.md) on top for Rust projects, and a project's own documented conventions override them. Edit those files to change how everything gets built.
 
 ## The skills improve themselves
 

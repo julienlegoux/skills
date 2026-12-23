@@ -7,6 +7,8 @@ any line below.
 
 This file is the maintainer's dial: change a line here and every future build follows.
 
+A project in Rust also follows `rust.md`, next to this file, under the same rule.
+
 ## Code
 
 - A formatter and a linter run with the project's checks — in CI where there is one,
