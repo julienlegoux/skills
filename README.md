@@ -37,6 +37,12 @@ It asks about your problem, never about technology. To the baker above, it opens
 
 What it can find out alone, it does not ask. What you name is in the first version, unless you agree to leave it out. You get the plan read back in plain words, with what it needs from you: accounts, keys, content. You say go, once.
 
+### Bring what you already have
+
+Designs, mockups, screenshots of something you like, notes, an example of the files you work with: put them in the project folder and mention them when you start. `plan` reads all of it before asking anything. The more it can see of the result you want, the fewer questions you get and the closer the product lands.
+
+Finished designs work especially well: the interface is built from them, then checked by eye on screen, at phone and desktop sizes.
+
 ## Then without you
 
 ### [`build`](skills/build/SKILL.md) does the work
