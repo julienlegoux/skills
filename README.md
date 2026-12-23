@@ -1,7 +1,7 @@
 <h1 align="center">lx</h1>
 
 <p align="center">
-  <strong>Say what you need. Answer a few questions. Say go.<br>Come back to something that works.</strong>
+  <strong>Say what you need. Answer a few questions. Say go.<br>Come back to something that works, and that you can build on.</strong>
 </p>
 
 <p align="center">
@@ -54,6 +54,21 @@ Only for two things, after finishing everything that does not depend on them:
 - something only a person can supply, such as an account, a key or a payment;
 - something irreversible or public that the plan did not authorise, such as deploying to production or spending money.
 
+## Built for the second version
+
+A first version is easy to get these days. The second one shows how the first was made.
+
+So `build` and `review` hold every project to the same bar, whatever its size:
+
+- **The structure comes first.** Architecture and data are decided in the plan, each with its reason, before any code exists.
+- **One idea lives in one place.** Once the parts are together, a reviewer reads across all of them for logic written twice, two ways of doing the same thing, and code nothing uses any more.
+- **Tests can fail.** They are written before the code wherever a result can be checked, and the review asks whether each would go red if the code broke.
+- **Errors say what was being attempted.** None is silently swallowed.
+- **Every dependency has a reason**, written where it is added.
+- **The history reads.** One coherent change at a time, so you can see how it was built and why.
+
+The coding rules are in [`standards.md`](skills/build/references/standards.md), with [`rust.md`](skills/build/references/rust.md) on top for Rust projects. A project's own documented conventions win over both. Edit those files to change how everything gets built.
+
 ## Fewer instructions, on purpose
 
 Until 0.8, this was a chain of skills written for models that needed their hand held. You started each step, settled its list of decisions, and carried the result to the next one. Models outgrew that: the procedure slowed them down, narrowed what they did, and kept stopping them to ask you.
@@ -68,7 +83,7 @@ Version 1.0 started over from what a capable model cannot guess.
 | **Skills in the pipeline** | 18 | 4 |
 | **Instructions** | about 46,000 words | under 4,000 |
 
-What is left is what you want, what "done" means, and where the limits are. How to get there is the model's job. The rule for every line since: it stays only if a capable model would get it wrong without it.
+What is left is what you want, what "done" means, where the limits are, and the bar above. How to get there is the model's job. The rule for every line since: it stays only if a capable model would get it wrong without it.
 
 <details>
 <summary>Coming from 0.x: where each skill went</summary>
@@ -83,15 +98,6 @@ What is left is what you want, what "done" means, and where the limits are. How 
 | `setup` | gone, there is nothing left to set up |
 
 </details>
-
-## The quality bar
-
-Fewer instructions does not mean lower standards. They are set here once, so no project has to negotiate them:
-
-- [`standards.md`](skills/build/references/standards.md) covers code, tests, dependencies and git.
-- [`rust.md`](skills/build/references/rust.md) adds what Rust needs, and is read only for Rust projects.
-
-A project's own documented conventions win over both. To change how everything gets built, edit those files.
 
 ## It learns from its own friction
 
